@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager | JS Logic & State Management</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 2.5rem 1rem;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      padding: 1.75rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      height: fit-content;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Create Form */
+    .todo-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .todo-form input {
+      flex: 1;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .todo-form button {
+      padding: 0.65rem 1.1rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Filter Bar */
+    .filters {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btns {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .filter-btn {
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .count {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Task List */
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .todo-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .todo-item.completed .todo-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .btn-sm {
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .btn-delete {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>My Task Manager</h1>
+
+    <form id="todo-form" class="todo-form">
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="Add a new task..."
+        aria-label="New task description"
+        required
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="filters">
+      <div id="filter-group" class="filter-btns" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <span id="task-count" class="count">0 items left</span>
+    </div>
+
+    <ul id="todo-list" class="todo-list"></ul>
+  </main>
+
+  <script>
+    // State Initialization from localStorage
+    let tasks = JSON.parse(localStorage.getItem("thiranex_tasks")) || [];
+    let currentFilter = "all";
+
+    const todoForm = document.getElementById("todo-form");
+    const todoInput = document.getElementById("todo-input");
+    const todoList = document.getElementById("todo-list");
+    const filterGroup = document.getElementById("filter-group");
+    const taskCount = document.getElementById("task-count");
+
+    function saveAndRender() {
+      localStorage.setItem("thiranex_tasks", JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    // READ & Render Filtered DOM Elements
+    function renderTasks() {
+      const filtered = tasks.filter((task) => {
+        if (currentFilter === "active") return !task.completed;
+        if (currentFilter === "completed") return task.completed;
+        return true;
+      });
+
+      const activeCount = tasks.filter((t) => !t.completed).length;
+      taskCount.textContent = `${activeCount} item${activeCount === 1 ? "" : "s"} left`;
+
+      if (filtered.length === 0) {
+        todoList.innerHTML = `<li class="empty-msg">No tasks to display.</li>`;
+        return;
+      }
+
+      todoList.innerHTML = filtered
+        .map(
+          (task) => `
+          <li class="todo-item ${task.completed ? "completed" : ""}" data-id="${task.id}">
+            <label class="todo-left">
+              <input type="checkbox" data-action="toggle" ${task.completed ? "checked" : ""} />
+              <span class="todo-text">${escapeHTML(task.text)}</span>
+            </label>
+            <div class="actions">
+              <button type="button" class="btn-sm" data-action="edit">Edit</button>
+              <button type="button" class="btn-sm btn-delete" data-action="delete">Delete</button>
+            </div>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // CREATE Task
+    todoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = todoInput.value.trim();
+      if (!text) return;
+
+      tasks.unshift({
+        id: Date.now().toString(),
+        text,
+        completed: false,
+      });
+
+      todoInput.value = "";
+      saveAndRender();
+    });
+
+    // DELEGATED EVENT LISTENER for Update (Toggle/Edit) & Delete
+    todoList.addEventListener("click", (e) => {
+      const action = e.target.dataset.action;
+      if (!action) return;
+
+      const listItem = e.target.closest(".todo-item");
+      const id = listItem.dataset.id;
+
+      if (action === "toggle") {
+        tasks = tasks.map((t) =>
+          t.id === id ? { ...t, completed: !t.completed } : t
+        );
+        saveAndRender();
+      } else if (action === "edit") {
+        const targetTask = tasks.find((t) => t.id === id);
+        const updatedText = prompt("Edit task:", targetTask.text);
+        if (updatedText !== null && updatedText.trim() !== "") {
+          tasks = tasks.map((t) =>
+            t.id === id ? { ...t, text: updatedText.trim() } : t
+          );
+          saveAndRender();
+        }
+      } else if (action === "delete") {
+        tasks = tasks.filter((t) => t.id !== id);
+        saveAndRender();
+      }
+    });
+
+    // DELEGATED EVENT LISTENER for Filter Buttons
+    filterGroup.addEventListener("click", (e) => {
+      const filter = e.target.dataset.filter;
+      if (!filter) return;
+
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      renderTasks();
+    });
+
+    // Initial Render on Page Load
+    renderTasks();
+  </script>
+</body>
+</html>
