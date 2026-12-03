@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Ritesh Kumar Shahi, a Web Developer specializing in accessible, semantic, and responsive web applications.">
+  <meta name="keywords" content="Ritesh Kumar Shahi, Web Developer, HTML5, Accessibility, WCAG, Portfolio">
+  <meta name="author" content="Ritesh Kumar Shahi">
+  <title>Ritesh Kumar Shahi | Web Developer Portfolio</title>
+</head>
+<body>
+  <!-- Skip link for keyboard and screen reader users -->
+  <a href="#main-content">Skip to main content</a>
+
+  <header role="banner">
+    <h1>Ritesh Kumar Shahi</h1>
+    <p>Web Developer &amp; Frontend Enthusiast</p>
+    
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- About Section -->
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <p>
+        Hello! I am a web developer focused on building clean, standards-compliant, and universally accessible web experiences. Currently completing my Web Development internship at Thiranex.
+      </p>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Core Technical Skills</h2>
+      <ul>
+        <li><strong>Semantic HTML5:</strong> Document outlining, WCAG 2.1 compliance, and ARIA landmarks.</li>
+        <li><strong>Modern CSS3:</strong> Responsive architectures, Flexbox, and CSS Grid.</li>
+        <li><strong>JavaScript (ES6+):</strong> DOM manipulation, state management, and RESTful API integration.</li>
+      </ul>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Featured Projects</h2>
+
+      <article aria-labelledby="proj-1-title">
+        <h3 id="proj-1-title">1. Accessible Personal Portfolio</h3>
+        <img src="https://via.placeholder.com/600x300" alt="Wireframe preview of the semantic HTML5 portfolio layout" width="600" height="300">
+        <p>
+          A portfolio website engineered with strict semantic HTML5 elements, ARIA attributes, and zero accessibility violations.
+        </p>
+        <p><strong>Technologies:</strong> HTML5, ARIA, SEO Meta Standards</p>
+      </article>
+
+      <article aria-labelledby="proj-2-title">
+        <h3 id="proj-2-title">2. State-Driven To-Do Application</h3>
+        <img src="https://via.placeholder.com/600x300" alt="Screenshot showing active and completed task filters in the To-Do app" width="600" height="300">
+        <p>
+          A client-side task management tool supporting full CRUD operations and persistent browser storage via <code>localStorage</code>.
+        </p>
+        <p><strong>Technologies:</strong> HTML5, CSS3, Vanilla JavaScript</p>
+      </article>
+
+      <article aria-labelledby="proj-3-title">
+        <h3 id="proj-3-title">3. Live Weather Dashboard</h3>
+        <img src="https://via.placeholder.com/600x300" alt="Weather dashboard displaying temperature, humidity, and wind speed metrics" width="600" height="300">
+        <p>
+          An asynchronous web application that fetches and parses real-time meteorological data from a public REST API.
+        </p>
+        <p><strong>Technologies:</strong> Fetch API, Async/Await, JSON</p>
+      </article>
+    </section>
+
+    <!-- Status Sidebar -->
+    <aside aria-labelledby="availability-heading">
+      <h2 id="availability-heading">Current Status</h2>
+      <p>Open to frontend development internships and collaborative open-source projects.</p>
+    </aside>
+
+    <!-- Accessible Contact Form Section -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Me</h2>
+      <p>Fields marked with an asterisk (*) are required.</p>
+
+      <form action="#" method="post" aria-describedby="form-instructions">
+        <p id="form-instructions">Use the Tab key to navigate between form fields.</p>
+
+        <fieldset>
+          <legend>Your Contact Information</legend>
+
+          <div>
+            <label for="full-name">Full Name *</label>
+            <input type="text" id="full-name" name="full-name" required aria-required="true" autocomplete="name" placeholder="e.g., Jane Doe">
+          </div>
+
+          <div>
+            <label for="email-address">Email Address *</label>
+            <input type="email" id="email-address" name="email-address" required aria-required="true" autocomplete="email" placeholder="e.g., jane@example.com">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Inquiry Details</legend>
+
+          <div>
+            <label for="subject">Subject *</label>
+            <select id="subject" name="subject" required aria-required="true">
+              <option value="">-- Please choose an option --</option>
+              <option value="internship">Internship / Job Opportunity</option>
+              <option value="project">Project Collaboration</option>
+              <option value="general">General Question</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" rows="5" required aria-required="true" placeholder="Write your message here..."></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit">Submit Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2026 Ritesh Kumar Shahi. Built with semantic HTML5. Connect via <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  </footer>
+</body>
+</html>
